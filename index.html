@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Meri Jaan ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:linear-gradient(#ffd6e0,#ffb3c6);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:Arial,sans-serif;
+}
+.page{display:none;flex-direction:column;align-items:center}
+.page.active{display:flex}
+
+button{
+  padding:12px 26px;
+  border:none;
+  border-radius:25px;
+  background:#ff4d79;
+  color:white;
+  font-size:16px;
+  margin-top:15px;
+}
+
+/* WINDOW */
+.window{
+  width:260px;
+  height:340px;
+  border:10px solid #6b3f1d;
+  background:#000;
+  position:relative;
+}
+.window img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.window:before{
+  content:"";
+  position:absolute;
+  top:50%;
+  left:0;
+  width:100%;
+  height:6px;
+  background:#6b3f1d;
+}
+.window:after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:0;
+  width:6px;
+  height:100%;
+  background:#6b3f1d;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+  <h2 style="text-align:center;color:#7a0030">
+    meri pyari se jaan<br>
+    nazar na ho aur khush ho jao<br>
+    sab theek hai 🥺💕😭
+  </h2>
+  <button onclick="next(2)">Next ➜</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+  <div class="window">
+    <img src="girl.jpg" alt="meri jaan">
+  </div>
+
+  <p style="margin-top:10px;color:#5a0023">
+    pura sunne ke baad hi next page me aana meri jaan
+  </p>
+
+  <button onclick="playSong()">▶ Start Song</button>
+  <button id="nextBtn" onclick="next(3)" disabled>Next ➜</button>
+
+  <audio id="song" src="song.mp3"></audio>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+  <img src="gift.png" width="150" onclick="openGift()" style="cursor:pointer">
+  <img id="boy" src="boy.jpg" style="display:none;width:220px;border-radius:20px;margin-top:15px">
+  <p id="txt" style="display:none;color:#5a0023">
+    meri jaan aap ke cute baby ke liye<br>
+    khush ho jao plzz 🥺🫶
+  </p>
+</div>
+
+<script>
+function next(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('p'+n).classList.add('active');
+}
+
+const song=document.getElementById("song");
+function playSong(){
+  song.currentTime=29;
+  song.play();
+  setTimeout(()=>{
+    song.pause();
+    document.getElementById("nextBtn").disabled=false;
+  },26000);
+}
+
+function openGift(){
+  document.getElementById("boy").style.display="block";
+  document.getElementById("txt").style.display="block";
+}
+</script>
+
+</body>
+  </html>
